@@ -433,6 +433,20 @@ public class JogoController {
         }
     }
 
+    private String obterCidadeDaQuest(Quest quest) {
+        for (Cenario c : todosCenarios) {
+            if (c instanceof Cidade) {
+                Cidade cidade = (Cidade) c;
+                for (Quest qLocal : cidade.getTaverna().getQuestsLocais()) {
+                    if (qLocal.getId().equals(quest.getId())) {
+                        return cidade.getNome();
+                    }
+                }
+            }
+        }
+        return "Desconhecida";
+    }
+
     private void exibirQuestsGrupo() {
         view.exibirTitulo("DIARIO DE QUESTS DO GRUPO");
         boolean temAlguma = false;
@@ -440,16 +454,18 @@ public class JogoController {
         for (Quest q : grupo.getQuests()) {
             if (q.isAceita()) {
                 temAlguma = true;
+                String cidadeOrigem = obterCidadeDaQuest(q);
                 String situacao;
                 if (q.isEntregue()) {
                     situacao = "CONCLUIDA E ENTREGUE";
                 } else if (q.isConcluida()) {
-                    situacao = "CONCLUIDA! (Volte a uma taverna para receber a recompensa)";
+                    situacao = "CONCLUIDA! (Volte a taverna de " + cidadeOrigem + " para receber a recompensa)";
                 } else {
                     situacao = "EM ANDAMENTO (" + q.getProgressoAtual() + "/" + q.getMetaQuantidade() + ")";
                 }
 
                 view.exibirTexto("* " + q.getTitulo() + " -> [" + situacao + "]");
+                view.exibirTexto("  Cidade de origem: " + cidadeOrigem);
                 view.exibirTexto("  O que fazer: " + q.getDescricao());
                 view.exibirTexto("  Recompensa: " + q.getRecompensaOuro() + " ouro | " + q.getRecompensaXp() + " XP\n");
             }
@@ -512,7 +528,7 @@ public class JogoController {
             boolean estavaConcluida = q.isConcluida();
             q.registrarEvento(tipo, localId);
             if (!estavaConcluida && q.isConcluida()) {
-                view.exibirTexto("\n[QUEST ATUALIZADA] '" + q.getTitulo() + "' esta pronta para ser entregue na taverna!");
+                view.exibirTexto("\n[QUEST ATUALIZADA] '" + q.getTitulo() + "' esta pronta para ser entregue na taverna de " + obterCidadeDaQuest(q) + "!");
             }
         }
     }
