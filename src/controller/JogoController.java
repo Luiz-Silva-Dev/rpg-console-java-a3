@@ -170,9 +170,11 @@ public class JogoController {
         }
 
         List<String> nomesClasses = new ArrayList<>(classesMap.keySet());
-        view.exibirTitulo("CRIACAO DO GRUPO (4 PERSONAGENS)");
-        for (int i = 1; i <= 4; i++) {
-            view.exibirTexto("\nPersonagem " + i + " de 4:");
+        view.exibirTitulo("CRIACAO DO GRUPO");
+        int qtdMembros = view.lerInteiro("Quantos personagens terao no grupo (1 a 4)? ", 1, 4);
+
+        for (int i = 1; i <= qtdMembros; i++) {
+            view.exibirTexto("\nPersonagem " + i + " de " + qtdMembros + ":");
             String nome = view.lerTexto("Nome do personagem: ");
             for (int c = 0; c < nomesClasses.size(); c++) {
                 String cl = nomesClasses.get(c);
