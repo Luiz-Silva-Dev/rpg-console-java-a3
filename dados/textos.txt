@@ -1,0 +1,22 @@
+# TEXTOS E DIALOGOS DO JOGO
+INTRO=========================================\nCRONICAS DE VALEN - RPG DE CONSOLE\n========================================\nQuatro aventureiros se reunem na Vila de Oakhaven para investigar o avanco das criaturas das cavernas e restaurar a paz entre as tres cidades do reino.
+CIDADE_1_DESC=Voce esta na Vila de Oakhaven, uma vila cercada por muros de madeira, conhecida por sua taverna acolhedora e ferreiros habilidosos.
+CIDADE_2_DESC=Voce chegou ao Forte Pedra Cinza, uma fortaleza militar construida entre as montanhas que protege as rotas comerciais.
+CIDADE_3_DESC=Voce entrou na Cidadela de Valen, a capital do reino, repleta de comerciantes, estudiosos e guardas reais.
+CAMPO_1_DESC=Planicie dos Ventos: campos abertos e tranquilidade aparente, mas goblins e lobos costumam rondar a estrada.
+CAMPO_2_DESC=Bosque Sombrio: arvores antigas bloqueiam a luz do sol e criam emboscadas perfeitas para saqueadores.
+CAMPO_3_DESC=Estrada da Serra: trilha rochosa estreita que liga o Forte Pedra Cinza as terras baixas.
+CAMPO_4_DESC=Pantano Nebuloso: terreno alagado coberto por nevoa espessa onde espectros e mortos-vivos vagam.
+CAMPO_5_DESC=Vale das Cinzas: terra arida proxima a fenda vulcanica que leva ao Abismo de Obsidiana.
+CAVERNA_1_DESC=Caverna dos Ecos: gruta umida onde cada passo ressoa nas paredes e um bau antigo aguarda no salao final.
+CAVERNA_2_DESC=Abismo de Obsidiana: cavernas profundas de rocha negra guardadas pelas criaturas mais perigosas do reino.
+QUEST_1_TITULO=Patrulha na Planicie
+QUEST_1_DESC=O taverneiro de Oakhaven pediu ajuda para eliminar 2 grupos de monstros nos Campos Abertos proximos.
+QUEST_2_TITULO=O Tesouro dos Ecos
+QUEST_2_DESC=Explore a Caverna dos Ecos (acessivel pela Planicie dos Ventos) e recupere o bau escondido.
+QUEST_3_TITULO=Carta para a Capital
+QUEST_3_DESC=Leve uma mensagem selada ate a Cidadela de Valen e reporte-se na taverna da capital.
+QUEST_4_TITULO=Cacada nas Estradas
+QUEST_4_DESC=O comandante do Forte Pedra Cinza ofereceu recompensa para quem vencer 4 batalhas em Campos Abertos.
+QUEST_5_TITULO=O Coracao de Obsidiana
+QUEST_5_DESC=Desca ate o Abismo de Obsidiana e conquiste o tesouro guardado nas profundezas.

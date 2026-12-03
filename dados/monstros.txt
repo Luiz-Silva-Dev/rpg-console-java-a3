@@ -1,0 +1,23 @@
+# FORMATO: ID;NOME;TIPO;VIDA;MANA;ATAQUE;DEFESA;VELOCIDADE;XP;OURO;TIER
+M01;Slime Verde;Fera;45;10;12;4;8;18;12;1
+M02;Rato Gigante;Fera;50;0;14;5;13;20;14;1
+M03;Goblin Batedor;Humanoide;60;15;16;6;14;25;18;1
+M04;Lobo Cinzento;Fera;65;0;18;7;16;28;20;1
+M05;Esqueleto Guerreiro;Morto-Vivo;70;10;19;9;11;30;22;1
+M06;Bandido da Estrada;Humanoide;75;15;20;8;13;32;26;1
+M07;Aranha da Caverna;Inseto;80;20;21;9;15;35;28;1
+M08;Morcego Vampiro;Fera;68;25;22;7;18;34;25;1
+M09;Orc Saqueador;Humanoide;105;20;26;12;11;48;38;2
+M10;Zumbi Putrido;Morto-Vivo;115;0;24;10;7;45;34;2
+M11;Harpia das Rochas;Monstro;95;35;28;11;19;52;42;2
+M12;Golem de Barro;Constructo;135;10;27;18;6;58;46;2
+M13;Bruxo Renegado;Humanoide;90;70;31;10;15;60;50;2
+M14;Javali Blindado;Fera;120;0;29;15;12;55;44;2
+M15;Spectro do Pantano;Morto-Vivo;100;60;32;12;17;64;52;2
+M16;Troll da Caverna;Gigante;165;20;36;16;9;80;68;3
+M17;Cavaleiro Negro;Morto-Vivo;155;45;38;20;14;88;75;3
+M18;Quimera Jovem;Monstro;175;50;40;17;16;95;82;3
+M19;Elemental de Fogo;Elemental;150;80;42;15;18;98;85;3
+M20;Gargula de Obsidiana;Constructo;185;30;39;24;12;105;90;3
+M21;Necromante Ancestral;Humanoide;160;110;45;16;17;115;100;3
+M22;Draco das Profundezas;Dragao;240;90;50;22;16;160;150;3

@@ -1,0 +1,49 @@
+# FORMATO: TIPO;ID;NOME;VALOR;ATTR1;ATTR2;DESCRICAO
+# POCOES (5 minimo)
+POCAO;P01;Pocao de Vida Pequena;25;50;0;Recupera 50 pontos de vida.
+POCAO;P02;Pocao de Vida Media;60;110;0;Recupera 110 pontos de vida.
+POCAO;P03;Pocao de Mana Pequena;30;0;45;Recupera 45 pontos de mana.
+POCAO;P04;Pocao de Mana Media;65;0;95;Recupera 95 pontos de mana.
+POCAO;P05;Elixir do Aventureiro;130;140;110;Recupera 140 de vida e 110 de mana.
+# ARMAS (20 minimo)
+ARMA;W01;Adaga Enferrujada;35;4;0;Adaga simples de ferro gasto (+4 ATQ).
+ARMA;W02;Cajado de Carvalho;40;5;0;Cajado leve esculpido em madeira (+5 ATQ).
+ARMA;W03;Arco Curto de Caca;45;6;0;Arco flexivel para disparos rapidos (+6 ATQ).
+ARMA;W04;Espada Curta de Ferro;55;7;0;Lamina balanceada de ferreiro local (+7 ATQ).
+ARMA;W05;Clava Reforcada;60;8;0;Porrete de madeira com pontas de aco (+8 ATQ).
+ARMA;W06;Lanca de Milicia;75;9;0;Haste longa com ponta afiada (+9 ATQ).
+ARMA;W07;Machado de Lenhador;85;10;0;Machado pesado de corte profundo (+10 ATQ).
+ARMA;W08;Cajado de Cristal Azul;100;12;0;Amplifica energia magica (+12 ATQ).
+ARMA;W09;Arco Longo Elfico;115;13;0;Alcance elevado e alta precisao (+13 ATQ).
+ARMA;W10;Espada Longa de Aco;130;14;0;Espada padrao da guarda real (+14 ATQ).
+ARMA;W11;Martelo de Guerra;145;16;0;Esmaga armaduras pesadas (+16 ATQ).
+ARMA;W12;Foice Sombria;160;17;0;Lamina curva envolta em nevoa (+17 ATQ).
+ARMA;W13;Cimitarra do Deserto;180;19;0;Lamina leve e extremamente cortante (+19 ATQ).
+ARMA;W14;Besta Pesada;200;21;0;Dispara virotes de alto impacto (+21 ATQ).
+ARMA;W15;Cetro das Chamas;225;23;0;Irradia calor intenso ao atacar (+23 ATQ).
+ARMA;W16;Montante do Cavaleiro;250;25;0;Espada de duas maos devastadora (+25 ATQ).
+ARMA;W17;Lamina Runica;285;28;0;Gravada com runas antigas de poder (+28 ATQ).
+ARMA;W18;Arco Tempestade;320;31;0;Dispara flechas velozes como o vento (+31 ATQ).
+ARMA;W19;Cajado do Arquimago;360;35;0;Reliquia arcana de poder supremo (+35 ATQ).
+ARMA;W20;Excalibur de Obsidiana;420;40;0;Espada lendaria forjada nas profundezas (+40 ATQ).
+# ARMADURAS (20 minimo)
+ARMADURA;A01;Tunicas de Pano;30;3;0;Roupa simples que oferece pouca protecao (+3 DEF).
+ARMADURA;A02;Gibao de Couro Leve;45;4;0;Couro curtido flexivel (+4 DEF).
+ARMADURA;A03;Manto do Aprendiz;50;5;0;Veste com costura reforcada (+5 DEF).
+ARMADURA;A04;Colete de Pele de Lobo;65;6;0;Protege contra cortes leves e frio (+6 DEF).
+ARMADURA;A05;Armadura de Couro Batido;80;7;0;Couro endurecido com rebites (+7 DEF).
+ARMADURA;A06;Brunea de Bronze;95;8;0;Escamas metalicas sobrepostas (+8 DEF).
+ARMADURA;A07;Manto Arcano;110;9;0;Tecido encantado resistente (+9 DEF).
+ARMADURA;A08;Cota de Malha Simples;125;10;0;Aneis de ferro entrelacados (+10 DEF).
+ARMADURA;A09;Peitoral de Ferro;145;12;0;Placa frontal forjada (+12 DEF).
+ARMADURA;A10;Armadura do Patrulheiro;165;13;0;Leve e resistente para longas viagens (+13 DEF).
+ARMADURA;A11;Cota de Malha Reforcada;185;15;0;Malha dupla de aco temperado (+15 DEF).
+ARMADURA;A12;Veste do Necromante;205;16;0;Manto sombrio com protecao mistica (+16 DEF).
+ARMADURA;A13;Armadura de Placas Leves;230;18;0;Placas articuladas de boa mobilidade (+18 DEF).
+ARMADURA;A14;Escama de Wyvern;255;20;0;Feita com escamas de draco menor (+20 DEF).
+ARMADURA;A15;Peitoral do Guardiao;280;22;0;Usado pelos defensores das muralhas (+22 DEF).
+ARMADURA;A16;Manto Estelar;310;24;0;Tecido raro que absorve impactos (+24 DEF).
+ARMADURA;A17;Armadura Completa de Aco;345;27;0;Protecao pesada da cabeca aos pes (+27 DEF).
+ARMADURA;A18;Armadura do Paladino;380;30;0;Placas abencoadas de alta resistencia (+30 DEF).
+ARMADURA;A19;Couraca de Mithril;420;34;0;Metal rarissimo, leve e quase impenetrável (+34 DEF).
+ARMADURA;A20;Armadura do Dragao Negro;480;38;0;Forjada com escamas ancestrais (+38 DEF).

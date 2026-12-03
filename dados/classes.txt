@@ -1,0 +1,6 @@
+# FORMATO: NOME;VIDA;MANA;ATAQUE;DEFESA;VELOCIDADE;HAB1_NOME:MANA:TIPO:VALOR|HAB2...|HAB3...
+Guerreiro;150;45;24;16;12;Golpe Pesado:10:DANO:38|Corte Giratorio:18:DANO:55|Furia do Colosso:25:DANO:75
+Mago;90;140;11;8;15;Bola de Fogo:15:DANO:48|Raio Arcano:24:DANO:68|Meteoro IGneo:35:DANO:92
+Paladino;135;80;19;19;11;Golpe Sagrado:12:DANO:36|Luz Restauradora:18:CURA:45|Julgamento Divino:26:DANO:62
+Arqueiro;110;70;22;12;20;Flecha Precisa:10:DANO:36|Chuva de Flechas:18:DANO:52|Tiro Perfurante:26:DANO:72
+Necromante;95;125;13;10;16;Toque Sombrio:14:DANO:44|Lanca de Ossos:22:DANO:64|Colheita de Almas:32:DANO:85
