@@ -2,16 +2,6 @@
 
 Projeto desenvolvido para a Unidade Curricular **Programação de Soluções Computacionais** (A3).
 
-## Como Executar (Direto no Navegador via GitHub Codespaces)
-
-Não é necessário instalar IDE ou JDK localmente para testar o jogo:
-
-1. Na página deste repositório, clique no botão verde **`<> Code`**.
-2. Acesse a aba **Codespaces** e clique em **Create codespace on main**.
-3. Quando o terminal abrir na parte inferior da tela, cole e execute o comando abaixo:
-
-mkdir -p bin && javac -encoding UTF-8 -d bin src/model/*.java src/persistence/*.java src/view/*.java src/controller/*.java src/Main.java && java -cp bin Main
-
 ## Estrutura do Projeto
 
 - `dados/`
@@ -34,4 +24,16 @@ Na pasta raiz `ProjetoRPG`:
 mkdir -p bin
 javac -encoding UTF-8 -d bin src/model/*.java src/persistence/*.java src/view/*.java src/controller/*.java src/Main.java
 java -cp bin Main
+```
+
+## Como Executar (Direto no Navegador via GitHub Codespaces)
+
+Não é necessário instalar IDE ou JDK localmente para testar o jogo:
+
+1. Na página deste repositório, clique no botão verde **`<> Code`**.
+2. Acesse a aba **Codespaces** e clique em **Create codespace on main**.
+3. Quando o terminal abrir na parte inferior da tela, cole e execute o comando abaixo:
+
+```bash
+mkdir -p bin && javac -encoding UTF-8 -d bin src/model/*.java src/persistence/*.java src/view/*.java src/controller/*.java src/Main.java && java -cp bin Main
 ```
