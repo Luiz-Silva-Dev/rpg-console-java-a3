@@ -98,7 +98,6 @@ public class JogoController {
 
         List<Quest> quests = criarQuests();
 
-        // 3 Cidades (cada uma com INN, Loja e Taverna)
         Cidade c1 = new Cidade("C1", "Vila de Oakhaven", textos.get("CIDADE_1_DESC"),
                 new Inn("Estalagem do Carvalho", 20),
                 new Loja("Ferreiro & Alquimista de Oakhaven", catalogoItens),
@@ -114,21 +113,18 @@ public class JogoController {
                 new Loja("Emporio da Capital", catalogoItens),
                 new Taverna("Taverna Coroa de Prata", Collections.singletonList(quests.get(4))));
 
-        // 5 Campos Abertos
         CampoAberto f1 = new CampoAberto("F1", "Planicie dos Ventos", textos.get("CAMPO_1_DESC"), 1, catalogoMonstros);
         CampoAberto f2 = new CampoAberto("F2", "Bosque Sombrio", textos.get("CAMPO_2_DESC"), 1, catalogoMonstros);
         CampoAberto f3 = new CampoAberto("F3", "Estrada da Serra", textos.get("CAMPO_3_DESC"), 2, catalogoMonstros);
         CampoAberto f4 = new CampoAberto("F4", "Pantano Nebuloso", textos.get("CAMPO_4_DESC"), 2, catalogoMonstros);
         CampoAberto f5 = new CampoAberto("F5", "Vale das Cinzas", textos.get("CAMPO_5_DESC"), 3, catalogoMonstros);
 
-        // 2 Cavernas
         Item tesouroK1 = catalogoItens.stream().filter(i -> i.getId().equals("W10")).findFirst().orElse(catalogoItens.get(0));
         Item tesouroK2 = catalogoItens.stream().filter(i -> i.getId().equals("W20")).findFirst().orElse(catalogoItens.get(0));
 
         Caverna k1 = new Caverna("K1", "Caverna dos Ecos", textos.get("CAVERNA_1_DESC"), 2, catalogoMonstros, tesouroK1, 120);
         Caverna k2 = new Caverna("K2", "Abismo de Obsidiana", textos.get("CAVERNA_2_DESC"), 3, catalogoMonstros, tesouroK2, 300);
 
-        // Conexoes do mapa
         conectarBidirecional(c1, f1);
         conectarBidirecional(f1, k1);
         conectarBidirecional(f1, f2);
@@ -162,7 +158,6 @@ public class JogoController {
         }
         grupo.setQuests(todasQuests);
 
-        // Pocoes iniciais para o grupo
         for (Item it : catalogoItens) {
             if (it.getId().equals("P01") || it.getId().equals("P03")) {
                 grupo.getInventario().adicionar(it);
@@ -214,9 +209,10 @@ public class JogoController {
         view.exibirTexto("2 - Descansar / Salvar no INN (" + cidade.getInn().getCustoDescanso() + " ouro)");
         view.exibirTexto("3 - Ir para a Loja");
         view.exibirTexto("4 - Ver Grupo e Inventario / Equipar Itens");
-        view.exibirTexto("5 - Viajar para outro local");
+        view.exibirTexto("5 - Ver Quests Aceitas (Diario)");
+        view.exibirTexto("6 - Viajar para outro local");
 
-        int op = view.lerInteiro("Opcao: ", 1, 5);
+        int op = view.lerInteiro("Opcao: ", 1, 6);
         switch (op) {
             case 1:
                 menuTaverna(cidade.getTaverna());
@@ -231,6 +227,9 @@ public class JogoController {
                 menuInventario();
                 break;
             case 5:
+                exibirQuestsGrupo();
+                break;
+            case 6:
                 viajar();
                 break;
         }
@@ -367,9 +366,10 @@ public class JogoController {
         view.exibirTexto(campo.getDescricao());
         view.exibirTexto("\n1 - Explorar e enfrentar monstros");
         view.exibirTexto("2 - Ver Grupo e Inventario");
-        view.exibirTexto("3 - Viajar para local conectado");
+        view.exibirTexto("3 - Ver Quests Aceitas (Diario)");
+        view.exibirTexto("4 - Viajar para local conectado");
 
-        int op = view.lerInteiro("Opcao: ", 1, 3);
+        int op = view.lerInteiro("Opcao: ", 1, 4);
         if (op == 1) {
             List<Monstro> inimigos = campo.gerarEncontro();
             boolean venceu = batalhaController.iniciarBatalha(grupo, inimigos);
@@ -378,6 +378,8 @@ public class JogoController {
             }
         } else if (op == 2) {
             menuInventario();
+        } else if (op == 3) {
+            exibirQuestsGrupo();
         } else {
             viajar();
         }
@@ -389,9 +391,10 @@ public class JogoController {
         view.exibirTexto("\n1 - Enfrentar monstros da caverna");
         view.exibirTexto("2 - Procurar tesouro nas profundezas");
         view.exibirTexto("3 - Ver Grupo e Inventario");
-        view.exibirTexto("4 - Sair da caverna");
+        view.exibirTexto("4 - Ver Quests Aceitas (Diario)");
+        view.exibirTexto("5 - Sair da caverna");
 
-        int op = view.lerInteiro("Opcao: ", 1, 4);
+        int op = view.lerInteiro("Opcao: ", 1, 5);
         if (op == 1) {
             List<Monstro> inimigos = caverna.gerarEncontroCaverna();
             batalhaController.iniciarBatalha(grupo, inimigos);
@@ -411,9 +414,39 @@ public class JogoController {
             }
         } else if (op == 3) {
             menuInventario();
+        } else if (op == 4) {
+            exibirQuestsGrupo();
         } else {
             viajar();
         }
+    }
+
+    private void exibirQuestsGrupo() {
+        view.exibirTitulo("DIARIO DE QUESTS DO GRUPO");
+        boolean temAlguma = false;
+
+        for (Quest q : grupo.getQuests()) {
+            if (q.isAceita()) {
+                temAlguma = true;
+                String situacao;
+                if (q.isEntregue()) {
+                    situacao = "CONCLUIDA E ENTREGUE";
+                } else if (q.isConcluida()) {
+                    situacao = "CONCLUIDA! (Volte a uma taverna para receber a recompensa)";
+                } else {
+                    situacao = "EM ANDAMENTO (" + q.getProgressoAtual() + "/" + q.getMetaQuantidade() + ")";
+                }
+
+                view.exibirTexto("* " + q.getTitulo() + " -> [" + situacao + "]");
+                view.exibirTexto("  O que fazer: " + q.getDescricao());
+                view.exibirTexto("  Recompensa: " + q.getRecompensaOuro() + " ouro | " + q.getRecompensaXp() + " XP\n");
+            }
+        }
+
+        if (!temAlguma) {
+            view.exibirTexto("Nenhuma quest foi aceita ainda. Visite a Taverna de uma cidade para aceitar missoes!");
+        }
+        view.pausar();
     }
 
     private void viajar() {
