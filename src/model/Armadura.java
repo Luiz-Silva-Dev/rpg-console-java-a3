@@ -16,8 +16,16 @@ public class Armadura extends Item {
     @Override
     public String usar(Personagem alvo) {
         alvo.equiparArmadura(this);
-        return alvo.getNome() + " equipou a armadura " + getNome() + " (+" + bonusDefesa + " DEF).";
+        int defesaTotal = alvo.getDefesa() + bonusDefesa;
+        return alvo.getNome() + " equipou " + getNome() + "! DEF total: " + defesaTotal + " (" + alvo.getDefesa() + " defesa base + " + bonusDefesa + " bonus da armadura).";
     }
 
-    public int getBonusDefesa() { return bonusDefesa; }
+    @Override
+    public String toString() {
+        return getNome() + " [ARMADURA] - Defesa base + " + bonusDefesa + " bonus | " + getDescricao() + " (" + getValor() + " ouro)";
+    }
+
+    public int getBonusDefesa() {
+        return bonusDefesa;
+    }
 }

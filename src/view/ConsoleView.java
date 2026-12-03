@@ -54,12 +54,33 @@ public class ConsoleView {
         List<Personagem> membros = grupo.getMembros();
         for (int i = 0; i < membros.size(); i++) {
             Personagem p = membros.get(i);
-            String arma = (p.getArmaEquipada() != null) ? p.getArmaEquipada().getNome() : "Nenhuma";
-            String armadura = (p.getArmaduraEquipada() != null) ? p.getArmaduraEquipada().getNome() : "Nenhuma";
-            System.out.printf("[%d] %s (%s Nv.%d) | HP: %d/%d | MP: %d/%d | ATQ: %d | DEF: %d | VEL: %d | XP: %d/%d%n",
+
+            String textoAtq;
+            String arma;
+            if (p.getArmaEquipada() != null) {
+                int bonusAtq = p.getArmaEquipada().getBonusAtaque();
+                textoAtq = p.getAtaqueTotal() + " (" + p.getAtaque() + " base + " + bonusAtq + " bonus)";
+                arma = p.getArmaEquipada().getNome() + " (+" + bonusAtq + " ATQ)";
+            } else {
+                textoAtq = String.valueOf(p.getAtaqueTotal());
+                arma = "Nenhuma";
+            }
+
+            String textoDef;
+            String armadura;
+            if (p.getArmaduraEquipada() != null) {
+                int bonusDef = p.getArmaduraEquipada().getBonusDefesa();
+                textoDef = p.getDefesaTotal() + " (" + p.getDefesa() + " base + " + bonusDef + " bonus)";
+                armadura = p.getArmaduraEquipada().getNome() + " (+" + bonusDef + " DEF)";
+            } else {
+                textoDef = String.valueOf(p.getDefesaTotal());
+                armadura = "Nenhuma";
+            }
+
+            System.out.printf("[%d] %s (%s Nv.%d) | HP: %d/%d | MP: %d/%d | ATQ: %s | DEF: %s | VEL: %d | XP: %d/%d%n",
                     i + 1, p.getNome(), p.getClasseNome(), p.getNivel(),
                     p.getVida(), p.getVidaMax(), p.getMana(), p.getManaMax(),
-                    p.getAtaqueTotal(), p.getDefesaTotal(), p.getVelocidade(),
+                    textoAtq, textoDef, p.getVelocidade(),
                     p.getXp(), p.getNivel() * 60);
             System.out.println("    Equipamentos -> Arma: " + arma + " | Armadura: " + armadura);
         }
