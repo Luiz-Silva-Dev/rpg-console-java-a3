@@ -66,13 +66,16 @@ public class SaveManager {
             }
             sb.append("CAVERNAS=").append(String.join(",", cavernasAbertas)).append("\n");
 
+            // Cidades visitadas
+            sb.append("CIDADES_VISITADAS=").append(String.join(",", grupo.getCidadesVisitadas())).append("\n");
+
             // Quests
             for (Quest q : grupo.getQuests()) {
                 sb.append("QUEST=").append(q.getId()).append(";")
-                  .append(q.isAceita()).append(";")
-                  .append(q.isConcluida()).append(";")
-                  .append(q.isEntregue()).append(";")
-                  .append(q.getProgressoAtual()).append("\n");
+                        .append(q.isAceita()).append(";")
+                        .append(q.isConcluida()).append(";")
+                        .append(q.isEntregue()).append(";")
+                        .append(q.getProgressoAtual()).append("\n");
             }
 
             // Personagens
@@ -80,18 +83,18 @@ public class SaveManager {
                 String armaId = (p.getArmaEquipada() != null) ? p.getArmaEquipada().getId() : "NONE";
                 String armaduraId = (p.getArmaduraEquipada() != null) ? p.getArmaduraEquipada().getId() : "NONE";
                 sb.append("HEROI=").append(p.getNome()).append(";")
-                  .append(p.getClasseNome()).append(";")
-                  .append(p.getNivel()).append(";")
-                  .append(p.getXp()).append(";")
-                  .append(p.getVida()).append(";")
-                  .append(p.getVidaMax()).append(";")
-                  .append(p.getMana()).append(";")
-                  .append(p.getManaMax()).append(";")
-                  .append(p.getAtaque()).append(";")
-                  .append(p.getDefesa()).append(";")
-                  .append(p.getVelocidade()).append(";")
-                  .append(armaId).append(";")
-                  .append(armaduraId).append("\n");
+                        .append(p.getClasseNome()).append(";")
+                        .append(p.getNivel()).append(";")
+                        .append(p.getXp()).append(";")
+                        .append(p.getVida()).append(";")
+                        .append(p.getVidaMax()).append(";")
+                        .append(p.getMana()).append(";")
+                        .append(p.getManaMax()).append(";")
+                        .append(p.getAtaque()).append(";")
+                        .append(p.getDefesa()).append(";")
+                        .append(p.getVelocidade()).append(";")
+                        .append(armaId).append(";")
+                        .append(armaduraId).append("\n");
             }
 
             String conteudoCriptografado = criptografar(sb.toString());
@@ -121,6 +124,8 @@ public class SaveManager {
             grupo.getMembros().clear();
             grupo.getInventario().getItens().clear();
             grupo.setQuests(questsBase);
+            grupo.getCidadesVisitadas().clear();
+            grupo.registrarCidadeVisitada("C1");
 
             String cenarioId = "C1";
             for (String linha : plano.split("\n")) {
@@ -147,6 +152,13 @@ public class SaveManager {
                             if (c instanceof Caverna && abertas.contains(c.getId())) {
                                 ((Caverna) c).setTesouroColetado(true);
                             }
+                        }
+                    }
+                } else if (linha.startsWith("CIDADES_VISITADAS=")) {
+                    String raw = linha.substring("CIDADES_VISITADAS=".length());
+                    if (!raw.isEmpty()) {
+                        for (String id : raw.split(",")) {
+                            grupo.registrarCidadeVisitada(id);
                         }
                     }
                 } else if (linha.startsWith("QUEST=")) {
@@ -180,6 +192,11 @@ public class SaveManager {
                     grupo.adicionarMembro(heroi);
                 }
             }
+
+            if (cenarioId.startsWith("C")) {
+                grupo.registrarCidadeVisitada(cenarioId);
+            }
+
             return cenarioId;
         } catch (Exception e) {
             System.out.println("Erro ao carregar save: " + e.getMessage());

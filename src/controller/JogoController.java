@@ -182,6 +182,7 @@ public class JogoController {
         }
 
         this.cenarioAtual = mapaCenarios.get("C1");
+        grupo.registrarCidadeVisitada("C1");
     }
 
     private void loopPrincipal() {
@@ -200,6 +201,7 @@ public class JogoController {
     }
 
     private void executarCidade(Cidade cidade) {
+        grupo.registrarCidadeVisitada(cidade.getId());
         registrarProgressoQuests("VISITAR_CIDADE", cidade.getId());
 
         view.exibirTitulo("CIDADE: " + cidade.getNome());
@@ -210,9 +212,10 @@ public class JogoController {
         view.exibirTexto("3 - Ir para a Loja");
         view.exibirTexto("4 - Ver Grupo e Inventario / Equipar Itens");
         view.exibirTexto("5 - Ver Quests Aceitas (Diario)");
-        view.exibirTexto("6 - Viajar para outro local");
+        view.exibirTexto("6 - Viajar para local conectado");
+        view.exibirTexto("7 - Viagem Rapida (Cidades Visitadas)");
 
-        int op = view.lerInteiro("Opcao: ", 1, 6);
+        int op = view.lerInteiro("Opcao: ", 1, 7);
         switch (op) {
             case 1:
                 menuTaverna(cidade.getTaverna());
@@ -231,6 +234,9 @@ public class JogoController {
                 break;
             case 6:
                 viajar();
+                break;
+            case 7:
+                viagemRapida();
                 break;
         }
     }
@@ -368,8 +374,9 @@ public class JogoController {
         view.exibirTexto("2 - Ver Grupo e Inventario");
         view.exibirTexto("3 - Ver Quests Aceitas (Diario)");
         view.exibirTexto("4 - Viajar para local conectado");
+        view.exibirTexto("5 - Viagem Rapida (Cidades Visitadas)");
 
-        int op = view.lerInteiro("Opcao: ", 1, 4);
+        int op = view.lerInteiro("Opcao: ", 1, 5);
         if (op == 1) {
             List<Monstro> inimigos = campo.gerarEncontro();
             boolean venceu = batalhaController.iniciarBatalha(grupo, inimigos);
@@ -380,8 +387,10 @@ public class JogoController {
             menuInventario();
         } else if (op == 3) {
             exibirQuestsGrupo();
-        } else {
+        } else if (op == 4) {
             viajar();
+        } else {
+            viagemRapida();
         }
     }
 
@@ -393,8 +402,9 @@ public class JogoController {
         view.exibirTexto("3 - Ver Grupo e Inventario");
         view.exibirTexto("4 - Ver Quests Aceitas (Diario)");
         view.exibirTexto("5 - Sair da caverna");
+        view.exibirTexto("6 - Viagem Rapida (Cidades Visitadas)");
 
-        int op = view.lerInteiro("Opcao: ", 1, 5);
+        int op = view.lerInteiro("Opcao: ", 1, 6);
         if (op == 1) {
             List<Monstro> inimigos = caverna.gerarEncontroCaverna();
             batalhaController.iniciarBatalha(grupo, inimigos);
@@ -416,8 +426,10 @@ public class JogoController {
             menuInventario();
         } else if (op == 4) {
             exibirQuestsGrupo();
-        } else {
+        } else if (op == 5) {
             viajar();
+        } else {
+            viagemRapida();
         }
     }
 
@@ -462,6 +474,37 @@ public class JogoController {
         if (esc <= destinos.size()) {
             this.cenarioAtual = destinos.get(esc - 1);
         }
+    }
+
+    private void viagemRapida() {
+        List<Cidade> disponiveis = new ArrayList<>();
+        for (Cenario c : todosCenarios) {
+            if (c instanceof Cidade && grupo.getCidadesVisitadas().contains(c.getId())) {
+                disponiveis.add((Cidade) c);
+            }
+        }
+
+        view.exibirTitulo("VIAGEM RAPIDA (CIDADES VISITADAS)");
+        view.exibirTexto("0 - Cancelar");
+        for (int i = 0; i < disponiveis.size(); i++) {
+            Cidade cid = disponiveis.get(i);
+            String atual = cid.getId().equals(cenarioAtual.getId()) ? " [Voce esta aqui]" : "";
+            view.exibirTexto((i + 1) + " - " + cid.getNome() + atual);
+        }
+
+        int esc = view.lerInteiro("Para qual cidade viajar (0 para cancelar): ", 0, disponiveis.size());
+        if (esc == 0) {
+            return;
+        }
+
+        Cidade destino = disponiveis.get(esc - 1);
+        if (destino.getId().equals(cenarioAtual.getId())) {
+            view.exibirTexto("Voce ja esta em " + destino.getNome() + ".");
+            return;
+        }
+
+        this.cenarioAtual = destino;
+        view.exibirTexto("Viagem rapida realizada para " + destino.getNome() + "!");
     }
 
     private void registrarProgressoQuests(String tipo, String localId) {

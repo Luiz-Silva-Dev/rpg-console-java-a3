@@ -84,6 +84,9 @@ public class BatalhaController {
         switch (acao) {
             case 1: {
                 Monstro alvo = escolherInimigo(inimigos);
+                if (alvo == null) {
+                    return turnoJogador(grupo, heroi, inimigos);
+                }
                 int dano = heroi.atacar(alvo);
                 view.exibirTexto(heroi.getNome() + " atacou " + alvo.getNome() + " e causou " + dano + " de dano!");
                 if (!alvo.estaVivo()) view.exibirTexto(alvo.getNome() + " foi derrotado!");
@@ -96,25 +99,33 @@ public class BatalhaController {
             }
             case 3: {
                 List<Habilidade> habs = heroi.getEspeciais();
+                view.exibirTexto("0 - Cancelar");
                 for (int i = 0; i < habs.size(); i++) {
                     view.exibirTexto((i + 1) + " - " + habs.get(i));
                 }
-                view.exibirTexto((habs.size() + 1) + " - Voltar");
-                int escolha = view.lerInteiro("Escolha o especial: ", 1, habs.size() + 1);
-                if (escolha == habs.size() + 1) {
+                int escolha = view.lerInteiro("Escolha o especial (0 para cancelar): ", 0, habs.size());
+                if (escolha == 0) {
                     return turnoJogador(grupo, heroi, inimigos);
                 }
                 Habilidade hab = habs.get(escolha - 1);
-                if (!heroi.gastarMana(hab.getCustoMana())) {
+                if (heroi.getMana() < hab.getCustoMana()) {
                     view.exibirTexto("Mana insuficiente! Escolha outra acao.");
                     return turnoJogador(grupo, heroi, inimigos);
                 }
                 if ("CURA".equalsIgnoreCase(hab.getTipo())) {
                     Personagem aliado = escolherAliado(grupo);
+                    if (aliado == null) {
+                        return turnoJogador(grupo, heroi, inimigos);
+                    }
+                    heroi.gastarMana(hab.getCustoMana());
                     int curado = hab.executar(heroi, aliado);
                     view.exibirTexto(heroi.getNome() + " usou " + hab.getNome() + " em " + aliado.getNome() + " (+" + curado + " HP)!");
                 } else {
                     Monstro alvo = escolherInimigo(inimigos);
+                    if (alvo == null) {
+                        return turnoJogador(grupo, heroi, inimigos);
+                    }
+                    heroi.gastarMana(hab.getCustoMana());
                     int dano = hab.executar(heroi, alvo);
                     view.exibirTexto(heroi.getNome() + " usou " + hab.getNome() + " em " + alvo.getNome() + " causando " + dano + " de dano!");
                     if (!alvo.estaVivo()) view.exibirTexto(alvo.getNome() + " foi derrotado!");
@@ -127,16 +138,19 @@ public class BatalhaController {
                     view.exibirTexto("Nenhuma pocao no inventario!");
                     return turnoJogador(grupo, heroi, inimigos);
                 }
+                view.exibirTexto("0 - Cancelar");
                 for (int i = 0; i < pocoes.size(); i++) {
                     view.exibirTexto((i + 1) + " - " + pocoes.get(i).getNome() + " (" + pocoes.get(i).getDescricao() + ")");
                 }
-                view.exibirTexto((pocoes.size() + 1) + " - Voltar");
-                int esc = view.lerInteiro("Escolha a pocao: ", 1, pocoes.size() + 1);
-                if (esc == pocoes.size() + 1) {
+                int esc = view.lerInteiro("Escolha a pocao (0 para cancelar): ", 0, pocoes.size());
+                if (esc == 0) {
                     return turnoJogador(grupo, heroi, inimigos);
                 }
                 Pocao p = pocoes.get(esc - 1);
                 Personagem aliado = escolherAliado(grupo);
+                if (aliado == null) {
+                    return turnoJogador(grupo, heroi, inimigos);
+                }
                 String msg = p.usar(aliado);
                 grupo.getInventario().remover(p);
                 view.exibirTexto(msg);
@@ -194,21 +208,25 @@ public class BatalhaController {
         for (Monstro m : inimigos) {
             if (m.estaVivo()) vivos.add(m);
         }
+        view.exibirTexto("  [0] Cancelar");
         for (int i = 0; i < vivos.size(); i++) {
             Monstro m = vivos.get(i);
             view.exibirTexto("  [" + (i + 1) + "] " + m.getNome() + " (HP: " + m.getVida() + "/" + m.getVidaMax() + ")");
         }
-        int idx = view.lerInteiro("Alvo: ", 1, vivos.size());
+        int idx = view.lerInteiro("Alvo (0 para cancelar): ", 0, vivos.size());
+        if (idx == 0) return null;
         return vivos.get(idx - 1);
     }
 
     private Personagem escolherAliado(Grupo grupo) {
         List<Personagem> membros = grupo.getMembros();
+        view.exibirTexto("  [0] Cancelar");
         for (int i = 0; i < membros.size(); i++) {
             Personagem p = membros.get(i);
             view.exibirTexto("  [" + (i + 1) + "] " + p.getNome() + " (HP: " + p.getVida() + "/" + p.getVidaMax() + ")");
         }
-        int idx = view.lerInteiro("Escolha o personagem: ", 1, membros.size());
+        int idx = view.lerInteiro("Escolha o personagem (0 para cancelar): ", 0, membros.size());
+        if (idx == 0) return null;
         return membros.get(idx - 1);
     }
 
